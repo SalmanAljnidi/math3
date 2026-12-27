@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حل اختبارات الرياضيات - الصف الثالث الابتدائي | أ. سلمان الجنيدي</title>
+  <meta name="description" content="حل أسئلة منتصف الفصل ونهاية الفصل مع شرح فكرة السؤال بشكل مبسط وواضح لمادة الرياضيات للصف الثالث الابتدائي - الفصل الدراسي الأول - إعداد أ. سلمان الجنيدي" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #0a365c;
+      --accent: #0d9488;
+      --accent-dark: #0f766e;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 76, 129, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* الترويسة */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #1665a3 100%);
+      color: #fff;
+      padding: 28px 16px 32px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(15, 76, 129, 0.2);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-size: clamp(1.45rem, 3.8vw, 2.1rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: clamp(0.95rem, 2.4vw, 1.08rem);
+      opacity: 0.93;
+      max-width: 720px;
+      margin: 0 auto 20px;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-download {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.32);
+    }
+
+    .btn-download:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-open {
+      background: #fff;
+      color: var(--primary);
+    }
+
+    .btn-open:hover {
+      background: #e2e8f0;
+    }
+
+    /* المحتوى الرئيسي */
+    main {
+      width: 100%;
+      max-width: 1020px;
+      margin: -18px auto 32px;
+      padding: 0 14px;
+      flex: 1;
+    }
+
+    /* أزرار التنقل السريع للفصول */
+    .chapters-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .chapters-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .chapters-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .chapter-btn {
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chapter-btn:hover,
+    .chapter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* عارض الملف */
+    .viewer-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-group,
+    .zoom-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tool-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .page-indicator {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      min-width: 115px;
+      text-align: center;
+    }
+
+    .canvas-wrapper {
+      background: #cbd5e1;
+      padding: 18px 10px;
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    #pdf-canvas {
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      max-width: 100%;
+      height: auto;
+      display: none;
+    }
+
+    .status-box {
+      text-align: center;
+      color: #334155;
+      padding: 36px 20px;
+      font-weight: 700;
+    }
+
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border: 4px solid #e2e8f0;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 12px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .notice {
+      margin-top: 16px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* التذييل */
+    footer {
+      background: var(--primary-dark);
+      color: #e2e8f0;
+      text-align: center;
+      padding: 26px 16px;
+      margin-top: auto;
+    }
+
+    .footer-author {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .footer-copy {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .social-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .social-icon:hover {
+      transform: translateY(-3px);
+    }
+
+    .social-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .social-whatsapp { background: #25d366; }
+    .social-snapchat { background: #fffc00; color: #111; }
+    .social-youtube  { background: #ff0000; }
+
+    @media (max-width: 600px) {
+      .toolbar {
+        justify-content: center;
+      }
+      .tool-btn {
+        padding: 7px 10px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">الصف الثالث الابتدائي • الفصل الدراسي الأول</div>
+    <h1>حل اختبارات منتصف الفصل ونهاية الفصل</h1>
+    <p>مادة الرياضيات — شرح فكرة كل سؤال بشكل مبسط وواضح قبل الحل (١٠ اختبارات كاملة + جدول الضرب المختصر)</p>
+    <div class="action-buttons">
+      <a href="math3.pdf" download="حل_اختبارات_الرياضيات_ثالث_ابتدائي_ف1_سلمان_الجنيدي.pdf" class="btn btn-download">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        تحميل الملف (PDF)
+      </a>
+      <a href="math3.pdf" target="_blank" rel="noopener" class="btn btn-open">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        فتح الملف مباشرة
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- الانتقال السريع للفصول -->
+    <section class="chapters-bar" aria-label="الانتقال السريع للفصول">
+      <div class="chapters-title">الانتقال السريع داخل الملزمة</div>
+      <div class="chapters-list">
+        <button class="chapter-btn active" onclick="goToPage(1, this)">الغلاف</button>
+        <button class="chapter-btn" onclick="goToPage(2, this)">جدول الضرب</button>
+        <button class="chapter-btn" onclick="goToPage(3, this)">ف١: القيمة المنزلية</button>
+        <button class="chapter-btn" onclick="goToPage(7, this)">ف٢: الجمع</button>
+        <button class="chapter-btn" onclick="goToPage(11, this)">ف٣: الطرح</button>
+        <button class="chapter-btn" onclick="goToPage(15, this)">ف٤: الضرب (١)</button>
+        <button class="chapter-btn" onclick="goToPage(19, this)">ف٥: الضرب (٢)</button>
+      </div>
+    </section>
+
+    <!-- عارض PDF -->
+    <section class="viewer-card">
+      <div class="toolbar">
+        <div class="nav-group">
+          <button id="prev-btn" class="tool-btn">الصفحة السابقة</button>
+          <span id="page-info" class="page-indicator">صفحة ١ من ٢٣</span>
+          <button id="next-btn" class="tool-btn">الصفحة التالية</button>
+        </div>
+        <div class="zoom-group">
+          <button id="zoom-out" class="tool-btn" title="تصغير">−</button>
+          <button id="zoom-reset" class="tool-btn" title="الحجم الطبيعي">١٠٠٪</button>
+          <button id="zoom-in" class="tool-btn" title="تكبير">+</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrapper" id="canvas-wrapper">
+        <div id="status-box" class="status-box">
+          <div class="spinner"></div>
+          <div>جاري تحميل الملزمة...</div>
+        </div>
+        <canvas id="pdf-canvas"></canvas>
+      </div>
+    </section>
+
+    <div class="notice">
+      تنبيه: هذه الملزمة جهد شخصي للمساعدة على الفهم والمراجعة، ولا تغني عن الكتاب المدرسي المعتمد.
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-author">إعداد أ. سلمان الجنيدي</div>
+    <div class="footer-copy">جميع الحقوق محفوظة © أ. سلمان الجنيدي</div>
+    <div class="social-links">
+      <!-- واتساب -->
+      <a href="https://wa.me/966566996166" target="_blank" rel="noopener" class="social-icon social-whatsapp" aria-label="واتساب" title="تواصل عبر واتساب">
+        <svg viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.997 4.481-9.997 9.997 0 1.763.461 3.484 1.336 5.002L2 22l5.137-1.347a9.953 9.953 0 0 0 4.894 1.279h.004c5.515 0 9.996-4.481 9.996-9.997A9.93 9.93 0 0 0 19.1 4.929 9.927 9.927 0 0 0 12.031 2zm5.82 14.23c-.244.687-1.425 1.314-1.976 1.396-.505.075-1.158.106-1.869-.119-.431-.137-.986-.32-1.696-.626-2.984-1.289-4.933-4.307-5.082-4.505-.148-.199-1.212-1.613-1.212-3.077 0-1.464.766-2.184 1.038-2.482.272-.298.594-.372.792-.372.198 0 .396.002.569.01.183.009.428-.069.67.512.244.588.831 2.027.904 2.175.074.148.124.322.025.52-.099.198-.148.322-.297.495-.148.174-.312.388-.446.52-.149.148-.304.309-.13.607.173.298.771 1.272 1.656 2.062 1.137 1.014 2.096 1.328 2.393 1.477.298.148.471.124.644-.074.174-.198.743-.867.941-1.164.198-.298.396-.248.668-.148.272.099 1.732.817 2.029.966.297.148.495.223.569.347.074.124.074.718-.17 1.405z"/></svg>
+      </a>
+
+      <!-- سناب شات -->
+      <a href="https://snapchat.com/t/qhqHlNzP" target="_blank" rel="noopener" class="social-icon social-snapchat" aria-label="سناب شات" title="حساب سناب شات">
+        <svg viewBox="0 0 24 24"><path d="M12.166 3C8.554 3 6.94 5.458 6.94 8.078c0 .904.104 1.808.156 2.388-.24.09-.544.148-.84.148-.348 0-.696-.084-1.018-.24a.64.64 0 0 0-.292-.072c-.36 0-.672.256-.696.592-.024.344.232.648.624.804.648.256 1.368.424 1.544.84.16.384-.072 1.04-.712 1.944-.744 1.052-1.912 1.848-3.096 2.044-.368.06-.61.348-.61.688 0 .356.28.656.692.724.888.148 1.632.288 1.964.544.228.176.224.516.328.884.084.296.324.476.648.476.196 0 .412-.052.668-.104.34-.068.744-.148 1.216-.148.428 0 .888.072 1.384.384.668.42 1.488.944 2.752.944 1.264 0 2.084-.524 2.752-.944.496-.312.956-.384 1.384-.384.472 0 .876.08 1.216.148.256.052.472.104.668.104.324 0 .564-.18.648-.476.104-.368.1-.708.328-.884.332-.256 1.076-.396 1.964-.544.412-.068.692-.368.692-.724 0-.34-.242-.628-.61-.688-1.184-.196-2.352-.992-3.096-2.044-.64-.904-.872-1.56-.712-1.944.176-.416.896-.584 1.544-.84.392-.156.648-.46.624-.804-.024-.336-.336-.592-.696-.592a.64.64 0 0 0-.292.072c-.322.156-.67.24-1.018.24-.296 0-.6-.058-.84-.148.052-.58.156-1.484.156-2.388C17.392 5.458 15.778 3 12.166 3z"/></svg>
+      </a>
+
+      <!-- يوتيوب -->
+      <a href="https://youtube.com/@salman_aljnidi?si=WBhR-7JYibvkdJT7" target="_blank" rel="noopener" class="social-icon social-youtube" aria-label="يوتيوب" title="قناة يوتيوب">
+        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const pdfUrl = 'math3.pdf';
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    let pdfDoc = null;
+    let currentPage = 1;
+    let currentScale = 1.25;
+    let isRendering = false;
+    let pendingPage = null;
+
+    const canvas = document.getElementById('pdf-canvas');
+    const ctx = canvas.getContext('2d');
+    const statusBox = document.getElementById('status-box');
+    const pageInfo = document.getElementById('page-info');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const zoomResetBtn = document.getElementById('zoom-reset');
+
+    // تحويل الأرقام إلى أرقام عربية مشرقية
+    function toArabicDigits(num) {
+      return String(num).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    }
+
+    function updateActiveChapter(pageNum) {
+      const buttons = document.querySelectorAll('.chapter-btn');
+      const starts = [1, 2, 3, 7, 11, 15, 19];
+      let activeIndex = 0;
+      for (let i = 0; i < starts.length; i++) {
+        if (pageNum >= starts[i]) activeIndex = i;
+      }
+      buttons.forEach((btn, idx) => btn.classList.toggle('active', idx === activeIndex));
+    }
+
+    function renderPage(num) {
+      isRendering = true;
+      pdfDoc.getPage(num).then(page => {
+        const wrapperWidth = document.getElementById('canvas-wrapper').clientWidth - 24;
+        const baseViewport = page.getViewport({ scale: 1 });
+        const fitScale = Math.min(wrapperWidth / baseViewport.width, 1.5);
+        const effectiveScale = fitScale * (currentScale / 1.25);
+
+        const dpr = window.devicePixelRatio || 1;
+        const viewport = page.getViewport({ scale: effectiveScale });
+
+        canvas.width = Math.floor(viewport.width * dpr);
+        canvas.height = Math.floor(viewport.height * dpr);
+        canvas.style.width = Math.floor(viewport.width) + 'px';
+        canvas.style.height = Math.floor(viewport.height) + 'px';
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        return page.render({ canvasContext: ctx, viewport }).promise;
+      }).then(() => {
+        isRendering = false;
+        statusBox.style.display = 'none';
+        canvas.style.display = 'block';
+        pageInfo.textContent = `صفحة ${toArabicDigits(num)} من ${toArabicDigits(pdfDoc.numPages)}`;
+        prevBtn.disabled = num <= 1;
+        nextBtn.disabled = num >= pdfDoc.numPages;
+        zoomResetBtn.textContent = `${toArabicDigits(Math.round((currentScale / 1.25) * 100))}٪`;
+        updateActiveChapter(num);
+
+        if (pendingPage !== null) {
+          const next = pendingPage;
+          pendingPage = null;
+          renderPage(next);
+        }
+      });
+    }
+
+    function queueRender(num) {
+      if (isRendering) {
+        pendingPage = num;
+      } else {
+        renderPage(num);
+      }
+    }
+
+    function goToPage(num, btn) {
+      if (!pdfDoc) return;
+      currentPage = Math.min(Math.max(1, num), pdfDoc.numPages);
+      queueRender(currentPage);
+      if (btn) {
+        document.querySelectorAll('.chapter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentPage > 1) {
+        currentPage--;
+        queueRender(currentPage);
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (pdfDoc && currentPage < pdfDoc.numPages) {
+        currentPage++;
+        queueRender(currentPage);
+      }
+    });
+
+    document.getElementById('zoom-in').addEventListener('click', () => {
+      if (currentScale < 2.5) {
+        currentScale += 0.25;
+        queueRender(currentPage);
+      }
+    });
+
+    document.getElementById('zoom-out').addEventListener('click', () => {
+      if (currentScale > 0.75) {
+        currentScale -= 0.25;
+        queueRender(currentPage);
+      }
+    });
+
+    zoomResetBtn.addEventListener('click', () => {
+      currentScale = 1.25;
+      queueRender(currentPage);
+    });
+
+    // تحميل ملف PDF مع دعم خرائط الأحرف العربية
+    pdfjsLib.getDocument({
+      url: pdfUrl,
+      cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/',
+      cMapPacked: true,
+      standardFontDataUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/standard_fonts/'
+    }).promise.then(doc => {
+      pdfDoc = doc;
+      renderPage(currentPage);
+    }).catch(() => {
+      statusBox.innerHTML =
+        'تعذّر عرض الملف مباشرة داخل المتصفح.<br><br>' +
+        '<a href="math3.pdf" target="_blank" class="btn btn-download">اضغط هنا لفتح أو تحميل الملف</a>';
+    });
+  </script>
+</body>
+</html>
